@@ -1,0 +1,238 @@
+:root {
+  --verde: #28a745;
+  --menta: #1fe0a0;
+  --rojo: #d4141c;
+  --alto: clamp(460px, 70vh, 640px);   /* alto de la zona donde caen las bolas */
+  --size: clamp(84px, 11vw, 132px);    /* tamaño de cada bola */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(#1c1230, #121018 45%);
+  overflow-x: hidden;
+}
+
+.perfil, .acciones, .contenido {
+  width: min(1180px, 92%);
+  margin-inline: auto;
+}
+
+/* ---------- Perfil ---------- */
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 64px;
+}
+
+.avatar { position: relative; flex: none; width: 150px; height: 150px; }
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #222;
+}
+
+.gorro {
+  position: absolute;
+  top: -52px;
+  left: -34px;
+  width: 135px;
+  pointer-events: none;
+}
+
+.rol {
+  color: var(--menta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 900; line-height: 1.1; }
+
+/* ---------- Botones ---------- */
+.acciones { display: flex; gap: 24px; margin-top: 40px; align-items: flex-start; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  background: var(--verde);
+  color: #fff;
+  padding: 14px 40px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #31bd52; transform: translateY(-2px); }
+.btn:focus-visible, .bola:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.menu { position: relative; }
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: "▾"; font-size: .7em; margin-left: .6em; }
+
+.menu ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  z-index: 5;
+  list-style: none;
+  background: #1f1b2b;
+  border-radius: 14px;
+  padding: 8px;
+}
+.menu li a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+.menu li a:hover { background: rgba(255,255,255,.1); }
+
+h2 { margin: 48px 0 16px; font-size: 1.6rem; }
+
+/* ---------- Zona donde caen las bolas ---------- */
+.cielo {
+  position: relative;
+  height: var(--alto);
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(rgba(255,255,255,.04), transparent);
+}
+
+/* Guirnalda de luces arriba */
+.cielo::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 16px;
+  background: radial-gradient(circle, #ffd166 3px, transparent 4px) 0 0 / 34px 16px repeat-x;
+  animation: titilar 1.6s ease-in-out infinite alternate;
+}
+
+/* ---------- Bola navideña ---------- */
+.bola {
+  position: absolute;
+  top: 0;
+  left: calc((var(--i) + .5) * 100% / 7);
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+  padding-top: calc(var(--size) * .16);   /* espacio para el casquillo */
+  z-index: 1;
+  text-decoration: none;
+  animation: caer var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.bola__cuerpo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: var(--size);
+  aspect-ratio: 1;
+  padding: 14%;
+  border-radius: 50%;
+  text-align: center;
+  color: var(--txt, #fff);
+  background: radial-gradient(circle at 32% 28%, var(--c1), var(--c2) 78%);
+  box-shadow: inset -8px -10px 18px rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.4);
+  transform-origin: 50% -12%;             /* se balancea desde el casquillo */
+  animation: balanceo var(--sway) ease-in-out infinite alternate;
+}
+
+/* Casquillo dorado */
+.bola__cuerpo::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--size) * -.14);
+  left: 50%;
+  width: 26%;
+  height: calc(var(--size) * .16);
+  translate: -50% 0;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #b8860b, #ffe08a, #b8860b);
+}
+
+/* Brillo */
+.bola__cuerpo::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 28%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  filter: blur(3px);
+  transform: rotate(-30deg);
+}
+
+.gh { width: calc(var(--size) * .24); height: calc(var(--size) * .24); fill: currentColor; margin-bottom: 4px; }
+
+.nombre {
+  font-size: clamp(.6rem, 1vw, .78rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-shadow: var(--sombra, 0 1px 2px rgba(0,0,0,.45));
+}
+
+/* Al pasar el mouse la bola se detiene para poder hacer clic */
+.bola:hover, .bola:hover .bola__cuerpo, .bola:focus-visible, .bola:focus-visible .bola__cuerpo {
+  animation-play-state: paused;
+}
+.bola:hover .bola__cuerpo { filter: brightness(1.15); }
+
+/* ---------- Animaciones ---------- */
+@keyframes caer {
+  from { transform: translateY(calc(var(--size) * -1.6)); }
+  to   { transform: translateY(calc(var(--alto) + var(--size) * .4)); }
+}
+
+@keyframes balanceo {
+  from { transform: rotate(-9deg); }
+  to   { transform: rotate(9deg); }
+}
+
+@keyframes titilar {
+  from { opacity: .45; }
+  to   { opacity: 1; }
+}
+
+@keyframes flotar {
+  from { transform: translateY(-8px) rotate(-8deg); }
+  to   { transform: translateY(8px) rotate(8deg); }
+}
+
+/* ---------- Copos rojos decorativos ---------- */
+.copos span {
+  position: absolute;
+  color: var(--rojo);
+  font-size: 2rem;
+  animation: flotar 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.copos span:nth-child(1) { top: 90px;  left: 52%; }
+.copos span:nth-child(2) { top: 70px;  right: 4%;  font-size: 2.3rem; animation-delay: -1s; }
+.copos span:nth-child(3) { top: 250px; right: 22%; animation-delay: -2s; }
+.copos span:nth-child(4) { top: 330px; right: 2%;  animation-delay: -3s; }
+.copos span:nth-child(5) { top: 430px; right: 12%; font-size: 1.6rem; animation-delay: -4s; }
+.copos span:nth-child(6) { top: 440px; left: 66%;  font-size: 1.6rem; animation-delay: -1.5s; }
+
+/* ---------- Movimiento reducido: bolas quietas en una fila ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bola, .bola__cuerpo, .copos span, .cielo::before { animation: none; }
+  .cielo { height: auto; display: flex; flex-wrap: wrap; gap: 28px; padding: 40px 24px; }
+  .bola { position: static; margin-left: 0; }
+}
